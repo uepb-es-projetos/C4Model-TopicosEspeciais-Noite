@@ -1,0 +1,266 @@
+/* ==========================================================================
+   C4 Model Builder — Sistema Tipográfico Sóbrio (GitHub Primer / Atlassian)
+   Fundo branco, tipografia limpa, separadores horizontais, vermelho UEPB.
+   ========================================================================== */
+
+:root {
+  --uepb-red: #9E1B22;
+  --uepb-red-hover: #7E1218;
+
+  --text-primary: #1F2328;
+  --text-secondary: #424A53;
+  --text-muted: #656D76;
+
+  --bg-page: #FFFFFF;
+  --bg-subtle: #F6F8FA;
+
+  --border-default: #D0D7DE;
+  --border-muted: #E5E9EF;
+
+  /* Estados semânticos reservados apenas a validações/confirmações */
+  --ok-text: #1A7F37;
+  --ok-bg: #DAFBE1;
+  --ok-border: #ACEEBB;
+
+  --warn-text: #9A6700;
+  --warn-bg: #FFF8C5;
+  --warn-border: #EAD683;
+
+  --err-text: #CF222E;
+  --err-bg: #FFEBE9;
+  --err-border: #FF8182;
+
+  --radius: 4px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+a {
+  color: var(--uepb-red);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Cabeçalho Horizontal Compacto */
+.site-header {
+  background-color: var(--bg-page);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.site-header-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.brand-link:hover {
+  text-decoration: none;
+}
+
+.uepb-logo-img {
+  height: 76px;
+  width: auto;
+  display: block;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-text-link {
+  background: none;
+  border: none;
+  padding: 4px 2px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.nav-text-link:hover {
+  color: var(--uepb-red);
+  text-decoration: underline;
+}
+
+/* Botões Funcionais Minimalistas */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-default);
+  cursor: pointer;
+  background-color: #FFFFFF;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background-color: var(--bg-subtle);
+}
+
+.btn:focus-visible,
+.btn-inline:focus-visible,
+.nav-text-link:focus-visible,
+.breadcrumb-link:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--uepb-red);
+  outline-offset: 1px;
+}
+
+.btn-sm {
+  font-size: 13px;
+  padding: 5px 12px;
+}
+
+.btn-primary {
+  background-color: var(--uepb-red);
+  border-color: var(--uepb-red);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--uepb-red-hover);
+  border-color: var(--uepb-red-hover);
+}
+
+.btn-link-danger {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--err-text);
+  cursor: pointer;
+}
+
+.btn-link-danger:hover {
+  text-decoration: underline;
+}
+
+.btn-link-action {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.btn-link-action:hover {
+  color: var(--uepb-red);
+  text-decoration: underline;
+}
+
+.btn-inline {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius);
+  padding: 3px 9px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.btn-inline:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--border-default);
+  margin: 28px 0;
+}
+
+.meta-muted {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.meta-sep {
+  color: var(--border-default);
+}
+
+/* Notificações Toast discretas */
+.toast-container {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 340px;
+}
+
+.toast {
+  background-color: #1F2328;
+  color: #FFFFFF;
+  padding: 9px 14px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  border-left: 3px solid var(--border-default);
+}
+
+.toast.toast-ok { border-left-color: #2DA44E; }
+.toast.toast-warn { border-left-color: #D29922; }
+.toast.toast-err { border-left-color: #CF222E; }

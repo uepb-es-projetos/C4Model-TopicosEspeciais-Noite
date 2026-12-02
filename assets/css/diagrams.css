@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Visualização do Diagrama C4 (Abaixo do Formulário)
+   ========================================================================== */
+
+.diagram-section {
+  width: 100%;
+}
+
+.diagram-section.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1800;
+  background-color: #FFFFFF;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.diagram-section.is-fullscreen .section-divider {
+  display: none;
+}
+
+.diagram-section.is-fullscreen .diagram-canvas-wrap {
+  flex: 1;
+  height: auto;
+}
+
+.diagram-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.diagram-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.diagram-section-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.diagram-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.toolbar-sep {
+  color: var(--border-default);
+  margin: 0 2px;
+  user-select: none;
+}
+
+.diagram-selector-bar {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.diagram-selector-bar label {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.diagram-selector-bar select {
+  padding: 4px 8px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 13px;
+  background-color: #FFFFFF;
+}
+
+.diagram-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius);
+  background-color: #FFFFFF;
+  overflow: hidden;
+}
+
+.diagram-canvas-wrap.is-empty {
+  height: 130px;
+}
+
+.cy-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.diagram-empty-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background-color: #FFFFFF;
+  color: var(--text-muted);
+}
+
+.diagram-empty-state strong {
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.diagram-empty-state p {
+  font-size: 13px;
+  max-width: 420px;
+}
+
+.diagram-node-inspector {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-width: 380px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-default);
+  border-left: 3px solid var(--uepb-red);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font-size: 12.5px;
+  z-index: 20;
+}
+
+.inspector-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.diagram-legend {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.legend-title {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-icon {
+  width: 16px;
+  height: 14px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.legend-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid rgba(31, 35, 40, 0.25);
+  display: inline-block;
+}
+
+.legend-swatch.is-dashed {
+  background-color: transparent;
+  border: 1.5px dashed #64748B;
+}
+
+.legend-swatch.is-line {
+  width: 15px;
+  height: 0;
+  border: none;
+  border-top: 2px dashed #64748B;
+}

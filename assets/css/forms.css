@@ -1,0 +1,314 @@
+/* ==========================================================================
+   Formulários em Coluna Única, Tipografia Documental e Disclosures
+   ========================================================================== */
+
+.step-header {
+  margin-bottom: 20px;
+}
+
+.step-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.step-lead {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.doc-section {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border-muted);
+}
+
+.doc-section:last-of-type {
+  border-bottom: none;
+}
+
+.section-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.section-heading {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.section-count {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+  max-width: 640px;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.req-mark {
+  color: var(--err-text);
+}
+
+.field-help {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.form-control {
+  width: 100%;
+  padding: 7px 10px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--text-primary);
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius);
+}
+
+.form-control:focus {
+  border-color: var(--uepb-red);
+}
+
+.form-control[readonly] {
+  background-color: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 68px;
+}
+
+/* Seções Expansíveis (Dados acadêmicos / Ajuda didática / Formulário inline) */
+.disclosure {
+  margin: 12px 0;
+  border-bottom: 1px solid var(--border-muted);
+  padding-bottom: 10px;
+}
+
+.disclosure summary {
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.disclosure summary::before {
+  content: "+";
+  font-family: monospace;
+  font-size: 14px;
+  color: var(--text-muted);
+  width: 14px;
+  display: inline-block;
+}
+
+.disclosure[open] summary::before {
+  content: "-";
+}
+
+.disclosure-body {
+  padding-top: 12px;
+}
+
+.inline-form-block {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-default);
+}
+
+.inline-form-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.inline-form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Seleção de Estilos e Padrões (Checkboxes em linha limpa) */
+.check-list-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 640px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.check-row input {
+  accent-color: var(--uepb-red);
+}
+
+/* Tags de Integrantes e Tecnologias */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.tag-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-default);
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  font-size: 12.5px;
+  color: var(--text-primary);
+}
+
+.tag-remove-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.tag-remove-btn:hover {
+  color: var(--err-text);
+}
+
+.inline-add-row {
+  display: flex;
+  gap: 8px;
+  max-width: 640px;
+}
+
+.empty-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 8px 0;
+}
+
+/* Navegação de Rodapé (Voltar | Salvar e continuar) */
+.step-footer-nav {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-default);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Validação (Cores semânticas reservadas apenas aqui) */
+.validation-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.validation-item {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-default);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.validation-item.is-error {
+  background-color: var(--err-bg);
+  border-color: var(--err-border);
+}
+
+.validation-item.is-warning {
+  background-color: var(--warn-bg);
+  border-color: var(--warn-border);
+}
+
+.validation-item.is-ok {
+  background-color: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
+}
+
+.validation-item-text strong {
+  display: block;
+  font-size: 13.5px;
+}
+
+.validation-item-text p {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+/* Guia Didático dentro do modal */
+.guide-section {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-muted);
+}
+
+.guide-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.guide-section h4 {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.guide-stage-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--uepb-red);
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+
+.guide-table {
+  margin-top: 8px;
+}
+
+.guide-section ul {
+  padding-left: 18px;
+  margin-top: 4px;
+}
+
+.guide-section li {
+  margin-bottom: 5px;
+}

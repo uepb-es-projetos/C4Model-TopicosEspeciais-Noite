@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>C4 Model Builder — UEPB</title>
+  <link rel="icon" type="image/png" href="assets/img/logo_uepb.png">
+  <link rel="stylesheet" href="assets/css/global.css?v=20261201-17">
+  <link rel="stylesheet" href="assets/css/layout.css?v=20261201-17">
+  <link rel="stylesheet" href="assets/css/forms.css?v=20261201-17">
+  <link rel="stylesheet" href="assets/css/diagrams.css?v=20261201-17">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=20261201-17">
+</head>
+<body>
+  <!-- Cabeçalho Horizontal Compacto -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand-link" id="brand-home-link" title="Projetos da turma">
+        <img src="assets/img/logo_uepb.png" alt="UEPB" class="uepb-logo-img" id="uepb-logo-img">
+        <span class="brand-name">C4 Model Builder</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Navegação principal">
+        <button type="button" class="nav-text-link" id="btn-open-guide">Guia C4</button>
+        <button type="button" class="nav-text-link" id="btn-open-demo">Projeto exemplo</button>
+        <button type="button" class="btn btn-primary btn-sm is-hidden" id="btn-header-pdf">Exportar PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Tela 1: Listagem de Projetos da Turma -->
+  <main id="team-selector-view" class="page-container"></main>
+
+  <!-- Tela 2: Editor de Modelagem do Projeto -->
+  <div id="workspace-view" class="page-container is-hidden">
+    <div class="project-doc-header">
+      <div class="project-breadcrumb-row">
+        <button type="button" class="breadcrumb-link" id="btn-switch-team">Projetos da turma</button>
+        <span class="breadcrumb-sep">/</span>
+        <span id="ws-team-id" class="breadcrumb-code">E1</span>
+        <span class="demo-inline-note is-hidden" id="ws-demo-badge">Modo exemplo</span>
+      </div>
+
+      <div class="project-title-row">
+        <h1 class="project-doc-title" id="ws-project-name">Projeto</h1>
+        <div class="project-status-meta">
+          <span id="ws-step-counter" class="meta-muted">Etapa 1 de 7</span>
+        </div>
+      </div>
+
+      <!-- Navegação Horizontal Textual -->
+      <nav id="steps-nav" class="tabs-nav" aria-label="Etapas da modelagem"></nav>
+    </div>
+
+    <!-- Área Principal em Coluna Única -->
+    <main class="doc-main">
+      <section id="form-pane" class="form-column" aria-live="polite"></section>
+
+      <!-- Visualização Automática do Diagrama (abaixo dos formulários nas etapas de diagrama) -->
+      <section id="diagram-pane" class="diagram-section is-hidden" aria-label="Visualização automática do diagrama">
+        <hr class="section-divider">
+        <div class="diagram-section-head">
+          <div>
+            <h2 class="diagram-section-title" id="diagram-title">Diagrama gerado automaticamente</h2>
+            <p class="diagram-section-sub" id="diagram-subtitle"></p>
+          </div>
+          <div class="diagram-toolbar" role="toolbar" aria-label="Controles do diagrama">
+            <button type="button" class="btn-inline" id="btn-layout-dir" title="Alternar orientação">
+              <span id="layout-dir-label">Vertical</span>
+            </button>
+            <button type="button" class="btn-inline" id="btn-zoom-out" title="Reduzir zoom">-</button>
+            <button type="button" class="btn-inline" id="btn-zoom-in" title="Ampliar zoom">+</button>
+            <button type="button" class="btn-inline" id="btn-zoom-fit">Ajustar</button>
+            <button type="button" class="btn-inline" id="btn-fullscreen">Tela cheia</button>
+            <span class="toolbar-sep">|</span>
+            <button type="button" class="btn-inline" id="btn-export-png">PNG</button>
+            <button type="button" class="btn-inline" id="btn-export-svg">SVG</button>
+            <button type="button" class="btn-inline" id="btn-export-diagram-pdf">PDF</button>
+          </div>
+        </div>
+
+        <div class="diagram-selector-bar is-hidden" id="diagram-selector-bar"></div>
+
+        <div class="diagram-canvas-wrap" id="diagram-canvas-wrap">
+          <div id="cy-canvas" class="cy-canvas" tabindex="0" aria-label="Diagrama C4 gerado automaticamente"></div>
+          <div id="diagram-empty-state" class="diagram-empty-state is-hidden"></div>
+          <div id="diagram-node-inspector" class="diagram-node-inspector is-hidden"></div>
+        </div>
+
+        <div class="diagram-legend" id="diagram-legend"></div>
+      </section>
+
+      <!-- Ações Finais da Etapa (Voltar | Salvar e continuar) -->
+      <div class="step-footer-nav" id="step-bottom-nav"></div>
+    </main>
+  </div>
+
+  <!-- Input oculto para importação JSON -->
+  <input type="file" id="json-file-input" accept=".json,application/json" class="is-hidden">
+
+  <!-- Modal Minimalista -->
+  <div id="app-modal" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-container" id="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Confirmar</h3>
+        <button type="button" class="btn-inline" id="modal-close-btn" aria-label="Fechar">Fechar</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Notificações discretas -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Bibliotecas Externas (CDN compatível com GitHub Pages) -->
+  <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/elkjs@0.9.3/lib/elk.bundled.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+
+  <!-- Módulos da Aplicação -->
+  <script src="assets/js/turma-config.js?v=20261201-17"></script>
+  <script src="assets/js/config.js?v=20261201-17"></script>
+  <script src="assets/js/model.js?v=20261201-17"></script>
+  <script src="assets/js/storage.js?v=20261201-17"></script>
+  <script src="assets/js/validation.js?v=20261201-17"></script>
+  <script src="assets/js/diagram-layout.js?v=20261201-17"></script>
+  <script src="assets/js/diagram-engine.js?v=20261201-17"></script>
+  <script src="assets/js/project.js?v=20261201-17"></script>
+  <script src="assets/js/architecture.js?v=20261201-17"></script>
+  <script src="assets/js/context.js?v=20261201-17"></script>
+  <script src="assets/js/containers.js?v=20261201-17"></script>
+  <script src="assets/js/components.js?v=20261201-17"></script>
+  <script src="assets/js/relationships.js?v=20261201-17"></script>
+  <script src="assets/js/json-manager.js?v=20261201-17"></script>
+  <script src="assets/js/pdf-export.js?v=20261201-17"></script>
+  <script src="assets/js/demo.js?v=20261201-17"></script>
+  <script src="assets/js/ui.js?v=20261201-17"></script>
+  <script src="assets/js/app.js?v=20261201-17"></script>
+</body>
+</html>
